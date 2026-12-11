@@ -1,0 +1,65 @@
+{
+  "name": "paygate-discord",
+  "version": "1.0.0",
+  "description": "PayGate.to payments for Discord bots (discord.js): card, hosted multi-coin and in-chat crypto payments with verified callbacks and a paid event.",
+  "keywords": [
+    "paygate",
+    "paygate.to",
+    "discord",
+    "discord bot",
+    "discord.js",
+    "payments",
+    "crypto",
+    "bitcoin",
+    "usdt",
+    "credit card",
+    "no kyc"
+  ],
+  "homepage": "https://github.com/paygate-to/discord-payment-bots#readme",
+  "bugs": "https://github.com/paygate-to/discord-payment-bots/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/paygate-to/discord-payment-bots.git",
+    "directory": "node"
+  },
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/package-types.mjs",
+    "test": "npm run build && node scripts/test.mjs test",
+    "prepublishOnly": "npm test"
+  },
+  "dependencies": {
+    "paygate-to": "^2.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "discord.js": "^14.28.1",
+    "typescript": "^5.9.0"
+  }
+}

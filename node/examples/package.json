@@ -1,0 +1,12 @@
+{
+  "name": "paygate-discord-examples",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node bot.mjs"
+  },
+  "dependencies": {
+    "discord.js": "^14.28.1",
+    "paygate-discord": "^1.0.0"
+  }
+}

@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paygate-discord"
+version = "1.0.0"
+description = "PayGate.to payments for Discord bots (discord.py): card, hosted multi-coin and in-chat crypto payments with verified callbacks and a paid event."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "PayGate.to" }]
+keywords = ["paygate", "paygate.to", "discord", "discord bot", "discord.py", "payments", "crypto", "bitcoin", "usdt", "credit card", "no kyc"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Framework :: AsyncIO",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Communications :: Chat",
+    "Topic :: Office/Business :: Financial",
+    "Typing :: Typed",
+]
+dependencies = ["paygate-to>=1.0.0", "discord.py>=2.3"]
+
+[project.optional-dependencies]
+test = ["pytest>=7", "cryptography>=41"]
+
+[project.urls]
+Homepage = "https://paygate.to/"
+Documentation = "https://github.com/paygate-to/discord-payment-bots#readme"
+Source = "https://github.com/paygate-to/discord-payment-bots"
+Issues = "https://github.com/paygate-to/discord-payment-bots/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+paygate_discord = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
